@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Videos - AndesRobot Team</title>
+  <link rel="icon" type="image/png" href="assets/img/brand/favicon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+</head>
+<body>
+  <header>
+    <div class="header-brand">
+      <img src="assets/img/brand/andesrobot-logo.png" alt="AndesRobot logo" />
+      <h1>AndesRobot Team <span>RoboCup 2027</span></h1>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#research">Research</a>
+      <a href="index.html#miembros">Team Members</a>
+      <a href="robots.html">Robots</a>
+      <a href="fotos.html">Photos</a>
+      <a href="videos.html">Videos</a>
+      <a href="repos.html">Repositories and Publications</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+  </header>
+
+  <section class="video-gallery" data-aos="fade-up">
+    <h2>Video Gallery</h2>
+    <p>Tests of our navigation, interaction and manipulation modules.</p>
+    <h3 class="subteam">In simulation</h3>
+    <div class="video-grid">
+      <div class="video-card">
+        <video controls preload="none" playsinline poster="assets/videos/posters/ppo-lagrangian-iso15066.jpg"><source src="assets/videos/simulation/ppo-lagrangian-iso15066.mp4" type="video/mp4"></video>
+        <h3>Safe navigation: PPO with a Lagrangian constraint</h3>
+        <p class="video-description">Navigation policy tested in RViz and Gazebo, with ISO 15066 as the safety reference.</p>
+      </div>
+      <div class="video-card">
+        <video controls preload="none" playsinline poster="assets/videos/posters/navigation-interaction.jpg"><source src="assets/videos/simulation/navigation-interaction.mp4" type="video/mp4"></video>
+        <h3>Navigation and interaction in a simulated home</h3>
+        <p class="video-description">Navigation and human-robot interaction nodes running together in Gazebo with ROS 2.</p>
+      </div>
+    </div>
+    <h3 class="subteam">On the real robot</h3>
+    <div class="video-grid tall">
+      <div class="video-card tall">
+        <video controls preload="none" playsinline poster="assets/videos/posters/gripper-test.jpg"><source src="assets/videos/real-robot/gripper-test.mp4" type="video/mp4"></video>
+        <h3>Gripper test with a can</h3>
+        <p class="video-description">The gripper picking up a can on a desk.</p>
+      </div>
+      <div class="video-card tall">
+        <video controls preload="none" playsinline poster="assets/videos/posters/safe-zone-test.jpg"><source src="assets/videos/real-robot/safe-zone-test.mp4" type="video/mp4"></video>
+        <h3>Safe zone test</h3>
+        <p class="video-description">The robot running a safe zone test indoors.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="instituciones" data-aos="fade-up">
+      <h2>Partner Universities</h2>
+      <div class="logos-instituciones">
+      <div class="institucion">
+          <img src="assets/img/brand/unab.png" alt="UNAB Chile" />
+          <p><strong>Andrés Bello University (Chile)</strong><br />Antonio Varas Campus, Santiago</p>
+      </div>
+      <div class="institucion">
+          <img src="assets/img/brand/usta.png" alt="USTA Colombia" />
+          <p><strong>Santo Tomas University (Colombia)</strong><br />Main Campus, Bogotá D.C.</p>
+      </div>
+      </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 AndesRobot Team</p>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+  </script>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>
