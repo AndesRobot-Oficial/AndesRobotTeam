@@ -1,25 +1,24 @@
-// Robots page: interactive hardware map, animated specs, safety-filter demo, result bars.
+
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Hotspot positions are % of the picture (x, y). "in" = inside the chassis (dashed ring).
   var ROBOTS = {
     milo: {
       name: 'MILO', img: 'assets/img/design/milo-render.jpg', alt: 'MILO robot',
       tag: 'Mobilize, Integrate, Localize, Organize',
       blurb: 'A 1.65 m differential-drive platform with a 6-DOF arm and an emotional screen, built to talk with people and move safely around them.',
-      specs: [[1.65, 2, 'm', 'height'], [37, 0, 'kg', 'total weight'], [1.7, 1, 'm/s', 'competition top speed'], [1.4, 1, 'h', 'autonomy'], [316, 0, 'Wh', 'two 36 V packs'], [8.5, 1, 'kg', '6-DOF arm']],
+      specs: [[1.65, 2, 'm', 'height'], [37, 0, 'kg', 'total weight'], [1.7, 1, 'm/s', 'competition top speed'], [8, 0, 'GB', 'Jetson Orin Nano'], [42, 0, 'V', 'battery, 12.5 A'], [8.5, 1, 'kg', '6-DOF arm']],
       parts: [
         { n: 'Emotional screen', k: 'Interaction', x: 57.8, y: 13, d: 'The face of the robot. It shows emotions during the dialogue and carries an on-screen emergency stop.' },
-        { n: 'Head camera', k: 'Sensor', x: 56, y: 7, d: 'Hiwonder WonderMV RGB camera on the head, used to look at the person talking to the robot.' },
-        { n: '6-DOF arm', k: 'Manipulation', x: 47, y: 33, d: 'A single 6-DOF arm of about 8.5 kg, raised and lowered along the vertical column. An Arduino Mega 2560 drives its motors.' },
-        { n: 'Gripper camera', k: 'Sensor', x: 60, y: 55, d: 'Orbbec Gemini Plus RGB-D camera mounted on the gripper, for seeing and picking objects up close.' },
+        { n: 'Head camera', k: 'Sensor', x: 56, y: 7, d: 'Webcam on the head, used to detect people and objects.' },
+        { n: '6-DOF arm', k: 'Manipulation', x: 47, y: 33, d: 'Toolbox Robotics EB-300 arm with EBG-20 gripper: open-source, 3D-printed, 6 DOF, driven by stepper motors and an Arduino Mega with TB6600 drivers. It is raised and lowered along the vertical column.' },
+        { n: 'Depth camera', k: 'Sensor', x: 60, y: 55, d: 'Orbbec Astra S U3 depth camera, used for positioning assistance and arm control.' },
         { n: 'Emergency stop', k: 'Safety', x: 38, y: 50.7, d: 'Physical emergency stop button. There is also one on the screen, plus a 0.5 s automatic stop if the robot stops receiving commands.' },
-        { n: 'Compute', k: 'Compute', x: 38.5, y: 63, inside: true, d: 'NVIDIA Jetson Orin Nano running ROS 2, with an Arduino Mega 2560 for the arm motors.' },
+        { n: 'Compute', k: 'Compute', x: 38.5, y: 63, inside: true, d: 'NVIDIA Jetson Orin Nano 8 GB running Ubuntu 22.04 and ROS 2 Humble. It coordinates the whole robot.' },
         { n: 'Inertial sensors', k: 'Sensor', x: 46, y: 70, inside: true, d: 'Two IMUs, an HFI-B9 and an MPU-9250, to estimate how the robot is moving and turning.' },
         { n: 'LiDAR', k: 'Sensor', x: 75, y: 81.5, d: 'RPLIDAR C1 2D LiDAR at the base. It feeds SLAM Toolbox, AMCL, Nav2 and the safety filter.' },
         { n: 'Drive motors', k: 'Locomotion', x: 57, y: 90, inside: true, d: 'Two 6.5-inch hoverboard BLDC hub motors with field-oriented control, plus a rear caster. A ROS 2 base driver talks to them at 50 Hz.' },
-        { n: 'Batteries', k: 'Power', x: 40, y: 86, inside: true, d: 'Two 36 V 10S2P Li-ion packs: 316 Wh in total, about 1.4 hours of autonomy. Speed is reduced automatically as the battery drops.' }
+        { n: 'Batteries', k: 'Power', x: 40, y: 86, inside: true, d: '42 V, 12.5 A battery. Three voltage regulators supply 24 V, 12 V and 7 V to the different parts of the robot.' }
       ]
     },
     martha: {
@@ -28,9 +27,9 @@
       blurb: 'A light 1.25 m omnidirectional platform on four Mecanum wheels: it can move in any direction without turning first.',
       specs: [[1.25, 2, 'm', 'height'], [22, 0, 'kg', 'total weight'], [1.1, 1, 'm/s', 'competition top speed'], [4, 0, '', 'Mecanum wheels'], [100, 0, 'Hz', 'wheel control loop'], [50, 0, 'Hz', 'EKF pose estimate']],
       parts: [
-        { n: 'Camera', k: 'Sensor', x: 32, y: 56.5, d: 'Intel RealSense D435. Its images drive visual servoing (IBVS) to guide the arm toward objects.' },
-        { n: 'Robot arm', k: 'Manipulation', x: 35.5, y: 46, d: 'Interbotix ReactorX-200 arm, about 1.9 kg. It follows pre-taught paths with user authorization, keeping safety first.' },
-        { n: 'Onboard PC', k: 'Compute', x: 56, y: 54, inside: true, d: 'Runs state estimation and navigation. An Extended Kalman Filter fuses wheel odometry with the IMU at 50 Hz.' },
+        { n: 'Camera', k: 'Sensor', x: 32, y: 56.5, d: 'Intel RealSense D435i. Its images drive visual servoing (IBVS) to guide the arm toward objects.' },
+        { n: 'Robot arm', k: 'Manipulation', x: 35.5, y: 46, d: 'Interbotix ReactorX 200 arm: 5 DOF, 550 mm reach, 150 g working payload and a gripper that opens from 30 to 74 mm. Dynamixel servos, controlled through a U2D2 interface.' },
+        { n: 'Onboard PC', k: 'Compute', x: 56, y: 54, inside: true, d: 'HP Victus 16 laptop (Ryzen 7 7840HS, 16 GB RAM, RTX 3050 6 GB) running ROS 2 Humble. An Extended Kalman Filter fuses wheel odometry with the IMU at 50 Hz.' },
         { n: 'LiDAR', k: 'Sensor', x: 39, y: 74.5, d: 'RPLIDAR A2M8 2D LiDAR, used for mapping and navigation with SLAM Toolbox and Nav2.' },
         { n: 'Motor controller', k: 'Control', x: 56, y: 77.5, inside: true, d: 'An ESP32 runs a 100 Hz closed-loop PI controller with feedforward, decodes the encoders and applies safety protections.' },
         { n: 'IMU', k: 'Sensor', x: 47, y: 79, inside: true, d: 'MPU6050 IMU, used to correct the drift that Mecanum wheel slippage adds to the odometry.' },
@@ -98,7 +97,7 @@
   el.tabs.forEach(function (t) { t.addEventListener('click', function () { render(t.dataset.robot); }); });
   render('milo');
 
-  // ---- Safety filter demo (MILO): speed scales linearly 0.70 m -> 0.30 m, stop below 0.30 m, rotation blocked inside 0.51 m
+
   var slider = document.getElementById('sf-range');
   if (slider) {
     var obst = document.getElementById('sf-obstacle'), ray = document.getElementById('sf-ray'), fill = document.getElementById('sf-fill'),
@@ -121,7 +120,6 @@
     if (reduce) setDist(1.0);
   }
 
-  // ---- Result bars animate when visible
   var bars = document.querySelectorAll('.bar-fill');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
