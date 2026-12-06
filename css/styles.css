@@ -1467,3 +1467,10 @@ section > h2::after { content: ""; display: block; width: 56px; height: 4px; bor
   .robot-panel.swap, .detail.flash { animation: none; }
   .bar-fill { transition: none; }
 }
+
+/* Scroll fix: html and body both had overflow-x hidden, which can turn body into its own
+   scroll container and make the mouse wheel stop working. Only the root clips now. */
+html { overflow-x: clip; scroll-behavior: smooth; }
+body { overflow-x: visible; width: 100%; }
+* { scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
